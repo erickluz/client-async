@@ -1,0 +1,18 @@
+{
+  "groups": [
+    {
+      "name": "async.service",
+      "type": "luz.erick.async.consumer.config.AsyncServiceProperties",
+      "sourceType": "luz.erick.async.consumer.config.AsyncServiceProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "async.service.base-url",
+      "type": "java.lang.String",
+      "description": "Base URL of the remote service, e.g. http:\/\/localhost:8080",
+      "sourceType": "luz.erick.async.consumer.config.AsyncServiceProperties"
+    }
+  ],
+  "hints": []
+}
