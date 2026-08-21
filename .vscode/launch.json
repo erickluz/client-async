@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-AsyncConsumerApplication<async-consumer>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "luz.erick.async.consumer.AsyncConsumerApplication",
+            "projectName": "async-consumer",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-AsyncConsumerApplication<async>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "luz.erick.async.consumer.AsyncConsumerApplication",
+            "projectName": "async",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

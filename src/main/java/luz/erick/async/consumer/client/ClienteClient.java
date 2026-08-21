@@ -1,97 +1,67 @@
 package luz.erick.async.consumer.client;
 
-import luz.erick.async.consumer.dto.ClienteDto;
-import luz.erick.async.consumer.exception.ApiClientException;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Component;
-import org.springframework.web.reactive.function.client.ClientResponse;
-import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
-
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
-@Component
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+import luz.erick.async.consumer.dto.ClienteDto;
+
+@Service
 public class ClienteClient {
 
-    private final WebClient webClient;
+    RestClient restClient;
 
-    public ClienteClient(WebClient webClient) {
-        this.webClient = webClient;
+    public ClienteClient(RestClient restClient) {
+        this.restClient = restClient;
     }
 
     public List<ClienteDto> findAll() {
-        try {
-            return Objects.requireNonNull(
-                    webClient.get()
-                            .uri("/clientes")
-                            .retrieve()
-                            .bodyToFlux(ClienteDto.class)
-                            .collectList()
-                            .block()
-            );
-        } catch (Exception e) {
-            throw new ApiClientException("Failed to call findAll", e);
-        }
+        return restClient
+            .get()
+            .uri("/clientes")
+            .retrieve()
+            .body(new ParameterizedTypeReference<List<ClienteDto>>() {});
     }
 
     public Optional<ClienteDto> findById(Long id) {
-        try {
-            Mono<Optional<ClienteDto>> mono = webClient.get()
-                    .uri(uriBuilder -> uriBuilder.path("/clientes/{id}").build(id))
-                    .exchangeToMono(response -> mapToOptional(response, ClienteDto.class));
-
-            return mono.block();
-        } catch (Exception e) {
-            throw new ApiClientException("Failed to call findById", e);
-        }
+        ClienteDto cliente = restClient
+            .get()
+            .uri("/clientes/{id}", id)
+            .retrieve()
+            .body(ClienteDto.class);
+        return Optional.ofNullable(cliente);
     }
 
     public ClienteDto create(ClienteDto dto) {
-        try {
-            return webClient.post()
-                    .uri("/clientes")
-                    .bodyValue(dto)
-                    .retrieve()
-                    .bodyToMono(ClienteDto.class)
-                    .block();
-        } catch (Exception e) {
-            throw new ApiClientException("Failed to call create", e);
-        }
+        return restClient
+            .post()
+            .uri("/clientes")
+            .body(dto)
+            .retrieve()
+            .body(ClienteDto.class);
     }
 
     public Optional<ClienteDto> update(Long id, ClienteDto dto) {
-        try {
-            Mono<Optional<ClienteDto>> mono = webClient.put()
-                    .uri(uriBuilder -> uriBuilder.path("/clientes/{id}").build(id))
-                    .bodyValue(dto)
-                    .exchangeToMono(response -> mapToOptional(response, ClienteDto.class));
-
-            return mono.block();
-        } catch (Exception e) {
-            throw new ApiClientException("Failed to call update", e);
-        }
+        ClienteDto cliente = restClient
+            .put()
+            .uri("/clientes")
+            .body(dto)
+            .retrieve()
+            .body(ClienteDto.class);
+        return Optional.ofNullable(cliente);
     }
 
     public boolean delete(Long id) {
-        try {
-            return webClient.delete()
-                    .uri(uriBuilder -> uriBuilder.path("/clientes/{id}").build(id))
-                    .exchangeToMono(response -> Mono.just(response.statusCode().is2xxSuccessful()))
-                    .block();
-        } catch (Exception e) {
-            throw new ApiClientException("Failed to call delete", e);
-        }
+        return restClient
+            .delete()
+            .uri("/clientes/{id}")
+            .retrieve()
+            .toBodilessEntity()
+            .getStatusCode()
+            .is2xxSuccessful();
     }
 
-    private <T> Mono<Optional<T>> mapToOptional(ClientResponse response, Class<T> clazz) {
-        if (response.statusCode().equals(HttpStatus.NOT_FOUND)) {
-            return Mono.just(Optional.empty());
-        }
-        if (response.statusCode().is2xxSuccessful()) {
-            return response.bodyToMono(clazz).map(Optional::ofNullable);
-        }
-        return response.createException().flatMap(Mono::error);
-    }
 }

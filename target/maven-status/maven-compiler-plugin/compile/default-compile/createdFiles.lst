@@ -1,0 +1,11 @@
+luz\erick\async\consumer\config\AsyncServiceProperties.class
+luz\erick\async\consumer\AsyncConsumerApplication.class
+luz\erick\async\consumer\service\ClienteServiceImpl.class
+luz\erick\async\consumer\controller\ClienteController.class
+luz\erick\async\consumer\exception\GlobalExceptionHandler.class
+luz\erick\async\consumer\client\ClienteClient$1.class
+luz\erick\async\consumer\config\ConfigBean.class
+luz\erick\async\consumer\service\ClienteService.class
+luz\erick\async\consumer\client\ClienteClient.class
+luz\erick\async\consumer\exception\ApiClientException.class
+luz\erick\async\consumer\dto\ClienteDto.class
